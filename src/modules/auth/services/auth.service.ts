@@ -249,7 +249,7 @@ export class AuthService {
     const email = employee?.emailContact ?? null;
 
     if (email) {
-      await MailerService.sendPasswordReset(email, key, user.username);
+      await MailerService.sendPasswordReset(email, key, user.username, expiresAt);
       return { method: "email", message: "Un email de réinitialisation a été envoyé.", expiresAt };
     }
 
