@@ -55,6 +55,7 @@ import leaveRouter from "./modules/leaves/routes/leave.router";
 import settingsRouter from "./modules/settings/routes/settings.router";
 import scheduleRouter from "./modules/schedules/routes/schedule.router";
 import chatbotRouter from "./modules/chatbot/routes/chatbot.router";
+import { autoIndexIfEmpty } from "./modules/chatbot/services/indexing.service";
 
 const app = express();
 
@@ -155,6 +156,7 @@ AppDataSource.initialize()
       startSupplierPriceJob();
       initContractExpirationJob();
       initLeaveAccrualJob();
+      autoIndexIfEmpty().catch(() => {});
     });
   })
   .catch((err: Error) => {

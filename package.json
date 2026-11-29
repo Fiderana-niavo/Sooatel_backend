@@ -8,6 +8,7 @@
     "start": "ts-node src/index.ts",
     "build": "tsc --outDir dist --rootDir src --declaration false --declarationMap false --sourceMap false",
     "index": "ts-node src/scripts/index-docs.ts",
+    "index:prod": "node dist/scripts/index-docs.js",
     "typeorm": "typeorm-ts-node-commonjs -d src/database/data-source.ts",
     "migration:run": "ts-node src/scripts/migrate.ts",
     "migration:run:prod": "node dist/scripts/migrate.js",
