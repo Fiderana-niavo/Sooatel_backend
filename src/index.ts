@@ -1,7 +1,10 @@
+import { configDotenv } from "dotenv";
+configDotenv();
+process.env["TZ"] = process.env["TZ"] ?? "Indian/Antananarivo";
+
 import "reflect-metadata";
 import express from "express";
 import cors from "cors";
-import { configDotenv } from "dotenv";
 import AppDataSource from "./database/data-source";
 import employeeRouter from "./modules/employees/routes/employee.router";
 import schoolRouter from "./modules/schools/routes/school.routes";
@@ -53,12 +56,23 @@ import settingsRouter from "./modules/settings/routes/settings.router";
 import scheduleRouter from "./modules/schedules/routes/schedule.router";
 import chatbotRouter from "./modules/chatbot/routes/chatbot.router";
 
-configDotenv();
-
 const app = express();
 
+const rawFrontend = process.env["FRONTEND_URL"];
+let frontendOrigin: string | undefined;
+if (rawFrontend) {
+  try {
+    const parsed = new URL(rawFrontend);
+    frontendOrigin = parsed.origin;
+  } catch {
+    frontendOrigin = rawFrontend.trim().replace(/\/+$/, "");
+  }
+}
+
 const allowedOrigins = [
+  frontendOrigin,
   process.env["FRONTEND_URL"],
+  "https://sooatel.141-94-71-35.nip.io",
   "http://localhost:5173",
   "http://localhost:5174",
   "http://127.0.0.1:5173",
