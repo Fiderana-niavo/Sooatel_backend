@@ -47,6 +47,21 @@ export async function initVectorTable(): Promise<void> {
   }
 }
 
+export async function getChunksCount(): Promise<number> {
+  const pool = getPool();
+  const client = await pool.connect();
+
+  try {
+    const res = await client.query(`SELECT count(*)::int as cnt FROM ${TABLE}`);
+    return (res.rows[0]?.["cnt"] as number) ?? 0;
+  } catch {
+    return 0;
+  } finally {
+    client.release();
+    await pool.end();
+  }
+}
+
 // ─── Store Chunks ────────────────────────────────────────────────────────────
 
 export async function storeChunks(chunks: DocumentChunk[]): Promise<number> {
